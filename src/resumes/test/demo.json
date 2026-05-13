@@ -1,0 +1,139 @@
+{
+  "basics": {
+    "name": "",
+    "label": "",
+    "image": "",
+    "email": "",
+    "phone": "",
+    "url": "",
+    "summary": "",
+    "location": {
+      "address": "",
+      "postalCode": "",
+      "city": "",
+      "countryCode": "",
+      "region": ""
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "",
+        "url": ""
+      },
+      {
+        "network": "GitHub",
+        "username": "",
+        "url": ""
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "",
+      "position": "",
+      "url": "",
+      "startDate": "",
+      "summary": "",
+      "highlights": []
+    }
+  ],
+  "education": [
+    {
+      "institution": "",
+      "url": "",
+      "area": "",
+      "studyType": "",
+      "startDate": "",
+      "endDate": "",
+      "score": "",
+      "courses": []
+    }
+  ],
+  "skills": [
+    {
+      "name": "",
+      "keywords": []
+    }
+  ],
+  "languages": [
+    {
+      "language": "English",
+      "fluency": "Native speaker"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "",
+      "date": "",
+      "issuer": ""
+    }
+  ],
+  "awards": [],
+  "publications": [],
+  "volunteer": [],
+  "projects": [],
+  "interests": [],
+  "references": [
+    {
+      "reference": "Available on request"
+    }
+  ],
+  "custom_fields": {
+    "eeo": {
+      "gender": "",
+      "ethnicity": "",
+      "veteran_status": "no",
+      "disability_status": "no",
+      "lgbtq": "decline",
+      "pronouns": ""
+    },
+    "legal": {
+      "work_auth_us": true,
+      "sponsorship_required_now": false,
+      "sponsorship_required_future": false,
+      "security_clearance": "no",
+      "visa_status": "citizen",
+      "work_authorization_expiration": "n/a",
+      "notice_period_days": 14
+    },
+    "technical_screening": {
+      "years_llm": 0,
+      "years_ml_deployment": 0,
+      "years_python": 0,
+      "years_kubernetes": 0,
+      "years_java": 0,
+      "years_javascript": 0,
+      "experience_rag": false,
+      "experience_agentic_ai": false,
+      "experience_mlops": false,
+      "highest_education": "bachelors"
+    },
+    "application_logistics": {
+      "resume_pdf_url": "",
+      "linkedin_url": "",
+      "github_url": "",
+      "portfolio_url": "",
+      "willing_to_relocate": "no",
+      "willing_to_travel": "no",
+      "remote_only": false,
+      "preferred_locations": [],
+      "expected_salary_min": 0,
+      "expected_salary_max": 0,
+      "available_start_date": "",
+      "screening_answers": {
+        "why_interested": "",
+        "why_good_fit": "",
+        "biggest_accomplishment": "",
+        "career_goals": ""
+      }
+    },
+    "metadata": {
+      "created_date": "2026-05-13",
+      "last_updated": "2026-05-13",
+      "version": "1.0",
+      "target_roles": [],
+      "target_companies": [],
+      "keywords": []
+    }
+  }
+}

@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+output/
+*.pdf
+*.html
+
+# Temp files
+.temp/
+
+# Personal resumes (add your own here)
+src/resumes/sampath/
+src/resumes/sindhu/
+src/resumes/test/
+
+# OS files
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,0 +1,40 @@
+{
+  "name": "resume-json",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "init": "node src/operations/init.js",
+    "generate": "node src/operations/generate.js",
+    "extract": "node src/operations/extract.js",
+    "list": "npm run generate list",
+    "diff": "node src/operations/diff.js",
+    "validate-all": "node src/operations/validate.js",
+    "preview": "node src/operations/preview.js",
+    "batch": "node src/operations/batch.js",
+    "serve": "resume serve --resume ./src/resumes/sampath/base.json --theme macchiato",
+    "validate": "resume validate --resume ./src/resumes/sampath/base.json"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "jsonresume-theme-academic": "^1.3.3",
+    "jsonresume-theme-classy": "^1.0.9",
+    "jsonresume-theme-elegant": "^1.16.1",
+    "jsonresume-theme-even": "^0.26.1",
+    "jsonresume-theme-flat": "^0.3.7",
+    "jsonresume-theme-lowmess": "0.0.11",
+    "jsonresume-theme-macchiato": "^1.1.0",
+    "jsonresume-theme-onepage-plus": "^1.0.1",
+    "jsonresume-theme-professional": "^1.1.0",
+    "jsonresume-theme-stackoverflow": "^3.3.0",
+    "jsonresume-theme-stackoverflowed": "^1.1.5",
+    "jsonresume-theme-straightforward": "^0.2.0",
+    "jsonresume-theme-waterfall": "^1.0.2",
+    "phantom-html-to-pdf": "^0.8.3",
+    "puppeteer": "^24.43.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "resume-cli": "^3.1.2"
+  }
+}

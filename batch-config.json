@@ -1,0 +1,28 @@
+{
+  "jobs": [
+    {
+      "resume": "sampath/base",
+      "theme": "elegant",
+      "format": "pdf",
+      "description": "Base resume with elegant theme"
+    },
+    {
+      "resume": "sampath/walmart",
+      "theme": "macchiato",
+      "format": "pdf",
+      "description": "Walmart-specific resume"
+    },
+    {
+      "resume": "sampath/snowflake",
+      "theme": "flat",
+      "format": "pdf",
+      "description": "Snowflake-specific resume"
+    },
+    {
+      "resume": "sampath/base",
+      "theme": "macchiato",
+      "format": "html",
+      "description": "Base resume HTML version"
+    }
+  ]
+}
