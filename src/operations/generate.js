@@ -125,6 +125,18 @@ function listResumes() {
 }
 
 function findResumeFile(resumePath) {
+  // Validate input to prevent directory traversal
+  if (!resumePath || typeof resumePath !== 'string') {
+    console.error(`❌ Error: Invalid resume path`);
+    process.exit(1);
+  }
+
+  // Check for directory traversal attempts
+  if (resumePath.includes('..') || resumePath.startsWith('/') || resumePath.includes('~')) {
+    console.error(`❌ Error: Invalid resume path - path traversal not allowed`);
+    process.exit(1);
+  }
+
   const fullPath = path.join(RESUMES_DIR, `${resumePath}.json`);
 
   if (!fs.existsSync(fullPath)) {
@@ -192,7 +204,7 @@ function generateResume(resumePath, theme, format) {
   try {
     // Validate using stripped version
     console.log('📋 Validating schema...');
-    execSync(`resume validate --resume "${tempResumeFile}"`, {
+    execSync(`resume validate --resume ${JSON.stringify(tempResumeFile)}`, {
       stdio: 'inherit',
       cwd: process.cwd()
     });
@@ -202,7 +214,7 @@ function generateResume(resumePath, theme, format) {
       console.log('\n📦 Using custom Puppeteer renderer...');
       const generatePDFPath = path.join(__dirname, 'generatePDF.js');
       execSync(
-        `node "${generatePDFPath}" "${tempResumeFile}" ${theme} "${outputPath}"`,
+        `node ${JSON.stringify(generatePDFPath)} ${JSON.stringify(tempResumeFile)} ${theme} ${JSON.stringify(outputPath)}`,
         {
           stdio: 'inherit',
           cwd: process.cwd()
@@ -213,7 +225,7 @@ function generateResume(resumePath, theme, format) {
       console.log('\n📦 Using custom HTML renderer...');
       const renderThemePath = path.join(__dirname, 'renderTheme.js');
       execSync(
-        `node "${renderThemePath}" "${tempResumeFile}" ${theme} > "${outputPath}"`,
+        `node ${JSON.stringify(renderThemePath)} ${JSON.stringify(tempResumeFile)} ${theme} > ${JSON.stringify(outputPath)}`,
         {
           stdio: 'inherit',
           cwd: process.cwd(),
@@ -225,7 +237,7 @@ function generateResume(resumePath, theme, format) {
       // Use standard resume-cli export (use temp file)
       console.log('\n📦 Exporting...');
       execSync(
-        `resume export --resume "${tempResumeFile}" --theme ${theme} --format ${format} "${outputPath}"`,
+        `resume export --resume ${JSON.stringify(tempResumeFile)} --theme ${theme} --format ${format} ${JSON.stringify(outputPath)}`,
         {
           stdio: 'inherit',
           cwd: process.cwd()
@@ -233,13 +245,15 @@ function generateResume(resumePath, theme, format) {
       );
     }
 
-    // Clean up temp file
-    fs.unlinkSync(tempResumeFile);
-
     console.log(`\n✅ Success! Generated: ${path.relative(process.cwd(), outputPath)}\n`);
   } catch (error) {
     console.error('\n❌ Generation failed\n');
     process.exit(1);
+  } finally {
+    // Always clean up temp file
+    if (fs.existsSync(tempResumeFile)) {
+      fs.unlinkSync(tempResumeFile);
+    }
   }
 }
 

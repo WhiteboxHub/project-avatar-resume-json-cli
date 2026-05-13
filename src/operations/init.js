@@ -25,6 +25,18 @@ function parseArgs() {
   }
 
   const resumePath = args[0];
+
+  // Validate input to prevent directory traversal
+  if (!resumePath || typeof resumePath !== 'string') {
+    console.error('❌ Error: Invalid resume path');
+    process.exit(1);
+  }
+
+  if (resumePath.includes('..') || resumePath.startsWith('/') || resumePath.includes('~')) {
+    console.error('❌ Error: Invalid resume path - path traversal not allowed');
+    process.exit(1);
+  }
+
   const flags = {
     fromExisting: null,
     interactive: args.includes('--interactive') || args.includes('-i'),
@@ -34,7 +46,13 @@ function parseArgs() {
   // Check for --from flag
   const fromIndex = args.indexOf('--from');
   if (fromIndex !== -1 && args[fromIndex + 1]) {
-    flags.fromExisting = args[fromIndex + 1];
+    const fromPath = args[fromIndex + 1];
+    // Validate --from path
+    if (fromPath.includes('..') || fromPath.startsWith('/') || fromPath.includes('~')) {
+      console.error('❌ Error: Invalid --from path - path traversal not allowed');
+      process.exit(1);
+    }
+    flags.fromExisting = fromPath;
   }
 
   return { resumePath, ...flags };
