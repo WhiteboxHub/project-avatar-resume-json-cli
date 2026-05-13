@@ -59,8 +59,8 @@ resume-json/
 
 ```bash
 # Clone this project
-git clone https://github.com/sampath-velupula/resume-json
-cd resume-json
+git clone https://github.com/WhiteboxHub/project-avatar-resume-json-cli
+cd project-avatar-resume-json-cli
 
 # Install resume-cli globally
 npm install -g resume-cli
@@ -261,8 +261,32 @@ npm run validate
 npm run serve
 ```
 
+## Maintenance
+
+### Cleanup Old Files
+
+Remove old generated PDFs and temp files:
+
+```bash
+# Preview what would be deleted
+npm run cleanup -- --dry-run
+
+# Delete all files
+npm run cleanup
+
+# Delete files older than 30 days
+npm run cleanup -- --older-than 30
+
+# Clean only output directory
+npm run cleanup output
+```
+
+### Version History
+
+See [CHANGELOG.md](CHANGELOG.md) for version history and release notes.
+
 ## License
 
 MIT License - see [LICENSE](LICENSE.md)
 
-Made with :heart: by [sampath-velupula](https://github.com/sampath-velupula)
+Made with :heart: by [sampath-velupula](https://github.com/whiteboxhub)

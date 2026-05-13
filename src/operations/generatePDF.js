@@ -16,7 +16,7 @@ async function generatePDF(resumePath, theme, outputPath) {
   console.log('🖨️  Converting to PDF with Puppeteer...');
 
   const browser = await puppeteer.launch({
-    headless: 'new',
+    headless: true,
     args: ['--no-sandbox', '--disable-setuid-sandbox']
   });
 

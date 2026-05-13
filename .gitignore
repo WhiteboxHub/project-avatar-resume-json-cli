@@ -9,10 +9,10 @@ output/
 # Temp files
 .temp/
 
-# Personal resumes (add your own here)
-src/resumes/sampath/
-src/resumes/sindhu/
-src/resumes/test/
+# Personal resumes - ignore all except examples
+src/resumes/*/
+!src/resumes/thomas/
+!src/resumes/README.md
 
 # OS files
 .DS_Store
@@ -24,4 +24,7 @@ src/resumes/test/
 # Logs
 *.log
 npm-debug.log*
-src/resumes/sai/
+
+# Test configs
+*-test-config.json
+test-*.json

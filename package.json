@@ -1,8 +1,24 @@
 {
   "name": "resume-json",
   "version": "1.0.0",
-  "description": "",
+  "description": "Create and manage multiple resume versions using JSON Resume format with various themes and custom fields for application automation",
   "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WhiteboxHub/project-avatar-resume-json-cli"
+  },
+  "bugs": {
+    "url": "https://github.com/WhiteboxHub/project-avatar-resume-json-cli/issues"
+  },
+  "homepage": "https://github.com/WhiteboxHub/project-avatar-resume-json-cli#readme",
+  "keywords": [
+    "resume",
+    "json-resume",
+    "cv",
+    "pdf",
+    "automation",
+    "cli"
+  ],
   "scripts": {
     "init": "node src/operations/init.js",
     "generate": "node src/operations/generate.js",
@@ -12,11 +28,10 @@
     "validate-all": "node src/operations/validate.js",
     "preview": "node src/operations/preview.js",
     "batch": "node src/operations/batch.js",
-    "serve": "resume serve --resume ./src/resumes/sampath/base.json --theme macchiato",
-    "validate": "resume validate --resume ./src/resumes/sampath/base.json"
+    "cleanup": "node src/operations/cleanup.js"
   },
-  "author": "",
-  "license": "ISC",
+  "author": "Sampath Velupula <sampath@whiteboxhub.com>",
+  "license": "MIT",
   "dependencies": {
     "jsonresume-theme-academic": "^1.3.3",
     "jsonresume-theme-classy": "^1.0.9",

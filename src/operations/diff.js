@@ -13,9 +13,24 @@ function parseArgs() {
     process.exit(args.length < 2 ? 1 : 0);
   }
 
+  const resume1 = args[0];
+  const resume2 = args[1];
+
+  // Validate inputs to prevent directory traversal
+  [resume1, resume2].forEach((resumePath, idx) => {
+    if (!resumePath || typeof resumePath !== 'string') {
+      console.error(`❌ Error: Invalid resume path for argument ${idx + 1}`);
+      process.exit(1);
+    }
+    if (resumePath.includes('..') || resumePath.startsWith('/') || resumePath.includes('~')) {
+      console.error(`❌ Error: Invalid resume path - path traversal not allowed`);
+      process.exit(1);
+    }
+  });
+
   return {
-    resume1: args[0],
-    resume2: args[1],
+    resume1,
+    resume2,
     detailed: args.includes('--detailed') || args.includes('-d')
   };
 }
